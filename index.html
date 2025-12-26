@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        body { font-family: sans-serif; text-align: center; background: #1a1a1a; color: white; }
+        #ludo-board { 
+            width: 320px; height: 320px; margin: 20px auto;
+            background: url('https://upload.wikimedia.org/wikipedia/commons/a/ad/Ludo_board.png'); 
+            background-size: cover; position: relative; border: 5px solid #444;
+        }
+        .token { 
+            width: 25px; height: 25px; border-radius: 50%; 
+            position: absolute; transition: all 0.5s ease;
+        }
+        #dice-btn { 
+            padding: 15px 30px; font-size: 20px; 
+            background: #248b6b; color: white; border: none; border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h3>Ludo Mini App</h3>
+    <div id="ludo-board">
+        <div id="p1-token" class="token" style="background: red; top: 20px; left: 20px;"></div>
+    </div>
+    <p id="status">የእርስዎ ተራ ነው!</p>
+    <button id="dice-btn" onclick="rollDice()">🎲 ዳይስ ጣል</button>
+
+    <script>
+        const tg = window.Telegram.WebApp;
+        tg.expand(); // ሚኒ አፑን ሙሉ ገጽ ያደርገዋል
+
+        function rollDice() {
+            let diceValue = Math.floor(Math.random() * 6) + 1;
+            document.getElementById('status').innerText = "የመጣው ቁጥር: " + diceValue;
+            
+            // እዚህ ጋር ጠጠሩን የማንቀሳቀስ ሎጅክ ይጨመራል
+            moveToken(diceValue);
+        }
+
+        function moveToken(steps) {
+            // ለምሳሌ ያህል ጠጠሩን ወደ ቀኝ ያንቀሳቅሰዋል
+            let token = document.getElementById('p1-token');
+            let currentLeft = parseInt(token.style.left);
+            token.style.left = (currentLeft + (steps * 10)) + "px";
+        }
+    </script>
+</body>
+</html>
